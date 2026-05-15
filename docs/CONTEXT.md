@@ -111,29 +111,29 @@ User clicks "Start Focus" or initiates Pomodoro
 
 ## 4.1. Screen Layout (Desktop — 1280px+)
 
+The layout is designed for maximum minimalism. Secondary widgets are hidden by default and accessible via toggle buttons.
+
 ```text
 ┌─────────────────────────────────────────────────────────────────────┐
-│ [ThemeToggle]                                      [WeatherWidget] │
+│ [ThemeToggle] [TimerBtn] [SoundsBtn]               [WeatherWidget] │
 │ (top-left)                                          (top-right)    │
 │                                                                     │
-│  ┌──────────────┐                      ┌──────────────────────────┐ │
-│  │ PomodoroTimer│                      │ TodoList                 │ │
-│  └──────────────┘                      ├──────────────────────────┤ │
-│  ┌──────────────┐                      │ CalendarWidget           │ │
-│  │ MusicPlayer  │                      ├──────────────────────────┤ │
-│  └──────────────┘                      │ HabitTracker             │ │
-│                                        └──────────────────────────┘ │
-│                    ┌──────────────────┐                              │
-│                    │   Greeting       │                              │
-│                    │   11:42          │                              │
-│                    │   FocusTask      │                              │
-│                    └──────────────────┘                              │
 │                                                                     │
-│  [QuoteSection]                                                     │
+│                                                 [TasksBtn]          │
+│                                                 [CalendarBtn]       │
+│                    ┌──────────────────┐         [HabitsBtn]         │
+│                    │   Greeting       │                             │
+│                    │   11:42          │                             │
+│                    │   FocusTask      │                             │
+│                    └──────────────────┘                             │
+│                                                                     │
+│                                                                     │
+│                                                                     │
+│                    [QuoteWidget]                                    │
+│                    (bottom-center)                                  │
+│                                                                     │
+│  [ShortcutDock]                                                     │
 │  (bottom-left)                                                      │
-│                                                                     │
-│                    [QuickShortcuts Dock]                             │
-│                    (bottom-center)                                   │
 │                                                                     │
 │  [SettingsPanel]                              [BackgroundSelector]  │
 │  (bottom-left btn)                            (bottom-right btn)    │
@@ -143,22 +143,19 @@ User clicks "Start Focus" or initiates Pomodoro
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-## 4.2. Screen Layout (Tablet — 1024px to 1280px)
+* **Top-Left**: Theme Toggle and quick toggles for Pomodoro Timer (`TimerBtn`) and Music Player (`SoundsBtn`).
+* **Top-Right**: Weather Widget.
+* **Center**: Hero Section (Clock, Greeting, Focus Input).
+* **Bottom-Center**: Quote Widget.
+* **Bottom-Left**: Shortcut Dock (moved from bottom-center to bottom-left to fit the QuoteWidget at center).
+* **Right Edge**: Floating vertical buttons to toggle Tasks (Todo), Calendar, and Habits panels.
+* **Popovers**: Clicking any toggle button opens the respective widget in a glassmorphic popover panel.
 
-* Center hero section only (Clock, Greeting, FocusTask)
-* Side panels (Todo, Calendar, Habits, Pomodoro, Music) are hidden
-* Weather widget stays top-right
-* Quote stays bottom-left
-* Shortcuts dock stays bottom-center
+## 4.2. Screen Layout (Mobile & Tablet)
 
-## 4.3. Screen Layout (Mobile — <1024px)
+* The current implementation uses a responsive design that hides secondary controls or scales elements.
+* (Future work may refine the dedicated mobile layout).
 
-* Dedicated `MobileDashboard` component renders instead
-* Hamburger menu (top-right) opens slide-out panel containing Todo + Calendar
-* Stacked widget layout
-* Clock scaled to 75%
-* ThemeToggle remains top-left
-* Touch-optimized with larger tap targets
 
 ---
 

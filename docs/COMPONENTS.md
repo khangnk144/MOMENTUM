@@ -135,7 +135,7 @@ className="text-emerald-500"
 **File:** `src/components/tasks/TodoList.tsx`
 
 ### Purpose
-Interactive task management panel in the right sidebar.
+Interactive task management panel accessed via the right edge floating button.
 
 ### Sub-components
 * `TodoItem` — Individual task row
@@ -318,7 +318,7 @@ className="text-cyan-400 mb-2"
 **File:** `src/components/layout/ShortcutDock.tsx`
 
 ### Purpose
-App launcher dock at the bottom center — quick access to favorite sites.
+App launcher dock at the bottom left — quick access to favorite sites.
 
 ### Behavior
 * Displays 6 shortcut icons in a horizontal row
@@ -360,7 +360,7 @@ whileTap={{ scale: 0.95 }}
 **File:** `src/components/widgets/MusicPlayer.tsx`
 
 ### Purpose
-Ambient music player widget in the left sidebar.
+Ambient music player widget accessed via the top-left toggle.
 
 ### Behavior
 * Controls: Play/Pause, Skip Forward, Skip Back
