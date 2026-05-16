@@ -23,7 +23,7 @@ export function TodoList() {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.7, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-80 hover:bg-white/15 transition-all duration-300"
+      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-full sm:w-80 hover:bg-white/15 transition-all duration-300"
     >
       <h3 className="text-white/90 text-xl mb-4 font-light">Today's Tasks</h3>
 

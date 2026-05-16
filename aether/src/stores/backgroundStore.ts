@@ -36,6 +36,17 @@ export const DEFAULT_BACKGROUNDS = [
     url: 'https://images.unsplash.com/photo-1768069840884-4eb30572a3ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwzfHxjaW5lbWF0aWMlMjBtb3VudGFpbiUyMGxhbmRzY2FwZSUyMHN1bnJpc2UlMjBwZWFjZWZ1bCUyMG5hdHVyZXxlbnwxfHx8fDE3Nzg4MTA2NzR8MA&ixlib=rb-4.1.0&q=80&w=1080',
     name: 'Valley Village',
   },
+
+  {
+    id: '4',
+    url: 'https://images.unsplash.com/photo-1548913344-66177da9425e?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Pic 4',
+  },
+  {
+    id: '5',
+    url: 'https://plus.unsplash.com/premium_photo-1754251367751-7ab8d8cac122?q=80&w=1075&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Pic 5',
+  },
 ];
 
 export const DEFAULT_BACKGROUND: BackgroundPreferences = {

@@ -35,7 +35,7 @@ export function KeyboardShortcuts() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.5, duration: 0.5 }}
         onClick={() => setIsOpen(true)}
-        className="fixed top-8 right-8 z-30 bg-white/10 backdrop-blur-xl border border-white/20 w-12 h-12 rounded-2xl flex items-center justify-center hover:bg-white/15 hover:scale-110 transition-all duration-300 shadow-lg"
+        className="fixed top-4 right-4 sm:top-8 sm:right-8 z-30 bg-white/10 backdrop-blur-xl border border-white/20 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center hover:bg-white/15 hover:scale-110 transition-all duration-300 shadow-lg"
         title="Keyboard shortcuts (⌘/)"
       >
         <Command className="w-5 h-5 text-white/90" />
@@ -56,7 +56,7 @@ export function KeyboardShortcuts() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: -20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl z-50 overflow-hidden"
+              className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl z-50 overflow-hidden"
             >
               <div className="flex items-center justify-between p-6 border-b border-white/20">
                 <div className="flex items-center gap-3">

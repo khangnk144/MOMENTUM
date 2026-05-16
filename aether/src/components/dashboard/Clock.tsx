@@ -19,7 +19,7 @@ export function Clock() {
       transition={{ duration: 0.8, ease: 'easeOut' }}
       className="text-center"
     >
-      <div className="text-8xl font-light tracking-tight text-white/95 mb-2">
+      <div className="text-6xl sm:text-8xl md:text-[140px] font-light tracking-tight text-white/95 mb-2 leading-none">
         {hours}:{minutes}
       </div>
       <div className="text-xl text-white/70 tracking-wide">

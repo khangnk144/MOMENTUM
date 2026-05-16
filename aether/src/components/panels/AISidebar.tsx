@@ -33,7 +33,7 @@ export function AISidebar() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 400, opacity: 0 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed right-0 top-0 h-full w-96 bg-white/10 backdrop-blur-2xl border-l border-white/20 z-50 flex flex-col"
+              className="fixed right-0 top-0 h-full w-[calc(100vw-2rem)] sm:w-96 bg-white/10 backdrop-blur-2xl border-l border-white/20 z-50 flex flex-col"
             >
               <div className="flex items-center justify-between p-6 border-b border-white/20">
                 <div className="flex items-center gap-3">

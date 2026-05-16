@@ -41,7 +41,7 @@ export function HeroSection() {
         </div>
 
         {/* Large Timer */}
-        <div className="text-[140px] font-bold tracking-tight text-white leading-none mb-4 drop-shadow-lg">
+        <div className="text-6xl sm:text-8xl md:text-[140px] font-bold tracking-tight text-white leading-none mb-4 drop-shadow-lg">
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </div>
 
@@ -49,7 +49,7 @@ export function HeroSection() {
         <div className="text-2xl font-light text-white/80 mb-2">
           {mode === 'focus' ? 'Focusing on:' : 'Break time:'}
         </div>
-        <div className="text-4xl font-medium text-white max-w-2xl mb-8 drop-shadow-md">
+        <div className="text-2xl sm:text-3xl md:text-4xl font-medium text-white max-w-2xl mb-8 drop-shadow-md px-4">
           {activeTask || "Staying productive"}
         </div>
 

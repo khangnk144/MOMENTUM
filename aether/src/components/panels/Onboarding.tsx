@@ -54,7 +54,7 @@ export function Onboarding() {
           transition={{ duration: 0.6 }}
           className="max-w-2xl w-full"
         >
-          <div className="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl p-12 text-center">
+          <div className="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl p-6 sm:p-12 text-center">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}

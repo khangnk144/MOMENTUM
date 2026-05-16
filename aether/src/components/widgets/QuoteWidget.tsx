@@ -56,20 +56,25 @@ export function QuoteWidget() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 max-w-md hover:bg-white/15 transition-all duration-300 relative group"
+      className="text-center group w-full"
     >
-      <div className="flex justify-between items-start mb-4">
-        <Sparkles className="w-6 h-6 text-cyan-400/80" />
+      <div className="relative inline-block px-8 py-2">
+        <p className="text-white/80 hover:text-white transition-colors text-sm sm:text-base font-medium drop-shadow-md cursor-pointer mb-1 text-center">
+          "{currentQuote.text}"
+        </p>
+        <p className="text-white/60 text-xs sm:text-sm drop-shadow opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center">
+          — {currentQuote.author}
+        </p>
+        
+        {/* Refresh button visible on hover */}
         <button 
           onClick={handleReload}
-          className="text-white/40 hover:text-white transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 p-1"
+          className="absolute -right-2 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors opacity-0 group-hover:opacity-100 p-1"
           title="New Quote"
         >
-          <RefreshCw className="w-4 h-4" />
+          <RefreshCw className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
       </div>
-      <p className="text-white/90 text-lg italic mb-3 leading-relaxed">"{currentQuote.text}"</p>
-      <p className="text-white/60 text-sm">— {currentQuote.author}</p>
     </motion.div>
   );
 }

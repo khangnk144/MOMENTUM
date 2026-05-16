@@ -28,7 +28,7 @@ export function MusicPlayer() {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.9, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 w-80 hover:bg-white/15 transition-all duration-300"
+      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 w-full sm:w-80 hover:bg-white/15 transition-all duration-300"
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">

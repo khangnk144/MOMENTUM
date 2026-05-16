@@ -62,7 +62,7 @@ export function WeatherWidget() {
 
   if (loading) {
     return (
-      <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-80 h-32 flex items-center justify-center">
+      <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-[calc(100vw-2rem)] sm:w-80 h-32 flex items-center justify-center">
         <span className="text-white/70">Loading weather...</span>
       </div>
     );
@@ -70,7 +70,7 @@ export function WeatherWidget() {
 
   if (!weather) {
     return (
-      <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-80 h-32 flex items-center justify-center">
+      <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-[calc(100vw-2rem)] sm:w-80 h-32 flex items-center justify-center">
         <span className="text-white/70">Weather unavailable</span>
       </div>
     );
@@ -81,7 +81,7 @@ export function WeatherWidget() {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.6, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 hover:bg-white/15 transition-all duration-300 w-80"
+      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 hover:bg-white/15 transition-all duration-300 w-[calc(100vw-2rem)] sm:w-80"
     >
       <div className="flex items-start justify-between">
         <div>

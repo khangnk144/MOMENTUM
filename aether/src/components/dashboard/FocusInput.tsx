@@ -42,7 +42,7 @@ export function FocusInput() {
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           placeholder="What is your main focus for today?"
-          className="w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl px-8 py-4 text-white placeholder:text-white/40 focus:outline-none focus:bg-white/15 focus:border-white/30 transition-all duration-300 text-center text-lg"
+          className="w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl px-6 sm:px-8 py-3 sm:py-4 text-white placeholder:text-white/40 focus:outline-none focus:bg-white/15 focus:border-white/30 transition-all duration-300 text-center text-base sm:text-lg"
         />
         {localTask && (
           <motion.button

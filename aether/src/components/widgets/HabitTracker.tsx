@@ -18,7 +18,7 @@ export function HabitTracker() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.1, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-80 hover:bg-white/15 transition-all duration-300"
+      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-full sm:w-80 hover:bg-white/15 transition-all duration-300"
     >
       <h3 className="text-white/90 text-lg mb-4 font-light">Daily Habits</h3>
       <div className="grid grid-cols-2 gap-3">

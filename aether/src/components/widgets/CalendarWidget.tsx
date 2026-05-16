@@ -35,7 +35,7 @@ export function CalendarWidget() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-80 hover:bg-white/15 transition-all duration-300"
+      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-full sm:w-80 hover:bg-white/15 transition-all duration-300"
     >
       <div className="flex justify-between items-center mb-4">
         <div className="text-white/90 text-lg font-light">{today.toLocaleDateString([], { month: 'long', year: 'numeric' })}</div>
