@@ -15,6 +15,7 @@ export interface TaskActions {
   toggleTask: (id: string) => void;
   deleteTask: (id: string) => void;
   reorderTasks: (fromIndex: number, toIndex: number) => void;
+  resetTasks: () => void;
 }
 
 export type TaskState = {
@@ -51,6 +52,7 @@ export const useTaskStore = create<TaskState>()(
       deleteTask: (id) => set((state) => ({
         tasks: state.tasks.filter((task) => task.id !== id),
       })),
+      resetTasks: () => set({ tasks: DEFAULT_TASKS }),
       reorderTasks: (fromIndex, toIndex) => set((state) => {
         const newTasks = [...state.tasks];
         const [movedTask] = newTasks.splice(fromIndex, 1);
@@ -62,7 +64,7 @@ export const useTaskStore = create<TaskState>()(
     }),
     {
       name: 'aether.tasks',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<TaskState>(),
     }
   )
 );

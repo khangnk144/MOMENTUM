@@ -7,18 +7,24 @@ export function BackgroundLayer() {
 
   return (
     <div className="fixed inset-0 z-0">
-      {/* Layer 0: Background Image */}
+      {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-700"
         style={{ backgroundImage: `url(${currentUrl})` }}
       />
-      
-      {/* Layer 1: Gradient Overlay + Layer 2: Backdrop Blur */}
+
+      {/* Cinematic vignette overlay */}
       <div
-        className={`absolute inset-0 bg-gradient-to-br from-slate-900/60 via-slate-900/40 to-indigo-900/50 transition-all duration-700 ${
-          blurEnabled ? 'backdrop-blur-sm' : ''
-        }`}
-        style={{ opacity: overlayOpacity }}
+        className="absolute inset-0 transition-all duration-700"
+        style={{
+          opacity: overlayOpacity,
+          background: `
+            radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.38) 100%),
+            linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, transparent 35%, transparent 55%, rgba(0,0,0,0.5) 100%)
+          `,
+          backdropFilter: blurEnabled ? 'blur(1.5px)' : 'none',
+          WebkitBackdropFilter: blurEnabled ? 'blur(1.5px)' : 'none',
+        }}
       />
     </div>
   );

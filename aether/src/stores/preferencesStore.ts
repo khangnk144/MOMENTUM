@@ -10,6 +10,7 @@ export interface UserPreferences {
   widgetVisibility: {
     weather: boolean;
     quotes: boolean;
+    tasks: boolean;
     calendar: boolean;
     music: boolean;
     habits: boolean;
@@ -36,6 +37,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   widgetVisibility: {
     weather: true,
     quotes: true,
+    tasks: true,
     calendar: true,
     music: true,
     habits: true,
@@ -61,7 +63,7 @@ export const usePreferencesStore = create<PreferencesState>()(
     }),
     {
       name: 'aether.preferences',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<PreferencesState>(),
     }
   )
 );

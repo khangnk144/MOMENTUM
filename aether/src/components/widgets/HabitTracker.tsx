@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import { Droplet, Moon, Dumbbell, Book, Check } from 'lucide-react';
+import type { ComponentType } from 'react';
 import { useHabitStore } from '../../stores/habitStore';
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, ComponentType<{ className?: string }>> = {
   droplet: Droplet,
   dumbbell: Dumbbell,
   book: Book,

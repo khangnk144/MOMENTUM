@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, RotateCcw, Timer } from 'lucide-react';
 import { useFocusStore } from '../../stores/focusStore';

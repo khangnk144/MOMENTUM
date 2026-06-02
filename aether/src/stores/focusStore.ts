@@ -46,23 +46,24 @@ export const useFocusStore = create<FocusState>()(
       resetTimer: () => set({ isRunning: false, remainingTime: get().duration, startedAt: null }),
       tick: () => set((state) => {
         if (!state.isRunning) return state;
-        const newRemaining = state.remainingTime - 1;
+        const now = Date.now();
+        const elapsedSeconds = state.startedAt ? Math.max(1, Math.floor((now - state.startedAt) / 1000)) : 1;
+        const newRemaining = state.remainingTime - elapsedSeconds;
         if (newRemaining <= 0) {
-          // Timer completed
           return {
             isRunning: false,
             completedSessions: state.completedSessions + 1,
             mode: state.mode === 'focus' ? 'break' : 'focus',
-            remainingTime: state.mode === 'focus' ? 300 : state.duration, // 5 min break or reset duration
+            remainingTime: state.mode === 'focus' ? 300 : state.duration,
             startedAt: null,
           };
         }
-        return { remainingTime: newRemaining };
+        return { remainingTime: newRemaining, startedAt: now };
       }),
     }),
     {
       name: 'aether.focus',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<FocusState>(),
     }
   )
 );

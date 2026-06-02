@@ -16,6 +16,7 @@ export interface BackgroundActions {
   setOverlayOpacity: (opacity: number) => void;
   toggleBlur: () => void;
   toggleVignette: () => void;
+  resetBackground: () => void;
 }
 
 export type BackgroundState = BackgroundPreferences & BackgroundActions;
@@ -66,10 +67,11 @@ export const useBackgroundStore = create<BackgroundState>()(
       setOverlayOpacity: (opacity) => set({ overlayOpacity: opacity }),
       toggleBlur: () => set((state) => ({ blurEnabled: !state.blurEnabled })),
       toggleVignette: () => set((state) => ({ vignetteEnabled: !state.vignetteEnabled })),
+      resetBackground: () => set(DEFAULT_BACKGROUND),
     }),
     {
       name: 'aether.background',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<BackgroundState>(),
     }
   )
 );

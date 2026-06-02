@@ -1,66 +1,78 @@
 export const storageService = {
   async getItem<T>(key: string): Promise<T | null> {
-    if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        return new Promise((resolve) => {
+          chrome.storage.local.get([key], (result) => {
+            resolve((result[key] as T) || null);
+          });
+        });
+      }
+      
       const val = localStorage.getItem(key);
-      return val ? JSON.parse(val) as T : null;
+      if (!val) return null;
+      return JSON.parse(val) as T;
+    } catch (error) {
+      console.error(`Error getting item ${key} from storage:`, error);
+      return null;
     }
-    return new Promise((resolve) => {
-      chrome.storage.local.get([key], (result) => {
-        resolve((result[key] as T) || null);
-      });
-    });
   },
 
   async setItem<T>(key: string, value: T): Promise<void> {
-    if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        return new Promise((resolve) => {
+          chrome.storage.local.set({ [key]: value }, () => {
+            resolve();
+          });
+        });
+      }
+      
       localStorage.setItem(key, JSON.stringify(value));
-      return;
+    } catch (error) {
+      console.error(`Error setting item ${key} in storage:`, error);
     }
-    return new Promise((resolve) => {
-      chrome.storage.local.set({ [key]: value }, () => {
-        resolve();
-      });
-    });
   },
 
   async removeItem(key: string): Promise<void> {
-    if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        return new Promise((resolve) => {
+          chrome.storage.local.remove([key], () => {
+            resolve();
+          });
+        });
+      }
+      
       localStorage.removeItem(key);
-      return;
+    } catch (error) {
+      console.error(`Error removing item ${key} from storage:`, error);
     }
-    return new Promise((resolve) => {
-      chrome.storage.local.remove([key], () => {
-        resolve();
-      });
-    });
   },
 
   async clearAll(): Promise<void> {
-    if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        return new Promise((resolve) => {
+          chrome.storage.local.clear(() => {
+            resolve();
+          });
+        });
+      }
+      
       localStorage.clear();
-      return;
+    } catch (error) {
+      console.error('Error clearing storage:', error);
     }
-    return new Promise((resolve) => {
-      chrome.storage.local.clear(() => {
-        resolve();
-      });
-    });
   }
 };
 
-// Custom adapter for Zustand persist middleware
-export function createChromeStorage() {
+// Custom adapter for Zustand persist middleware.
+export function createChromeStorage<T>(): PersistStorage<T> {
   return {
-    getItem: async (name: string) => {
-      const value = await storageService.getItem<any>(name);
-      return value; // This is already the object { state: ..., version: ... } or null
-    },
-    setItem: async (name: string, value: any) => {
-      // value is already { state: ..., version: ... } object from Zustand
-      await storageService.setItem(name, value);
-    },
-    removeItem: async (name: string) => {
-      await storageService.removeItem(name);
-    }
+    getItem: (name: string): Promise<StorageValue<T> | null> => storageService.getItem<StorageValue<T>>(name),
+    setItem: (name: string, value: StorageValue<T>): Promise<void> => storageService.setItem(name, value),
+    removeItem: (name: string): Promise<void> => storageService.removeItem(name),
   };
 }
+import type { PersistStorage, StorageValue } from 'zustand/middleware';

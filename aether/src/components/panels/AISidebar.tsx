@@ -1,10 +1,11 @@
-import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, X, Send } from 'lucide-react';
+import { Bot, Sparkles, X } from 'lucide-react';
+import { useUiStore } from '../../stores/uiStore';
 
 export function AISidebar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState('');
+  const isOpen = useUiStore((state) => state.activePanel === 'ai');
+  const openPanel = useUiStore((state) => state.openPanel);
+  const closePanel = useUiStore((state) => state.closePanel);
 
   return (
     <>
@@ -12,8 +13,9 @@ export function AISidebar() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.2, duration: 0.6 }}
-        onClick={() => setIsOpen(true)}
-        className="fixed right-8 top-1/2 -translate-y-1/2 bg-gradient-to-br from-cyan-500/80 to-purple-500/80 backdrop-blur-xl border border-white/20 w-14 h-14 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg shadow-cyan-500/20"
+        onClick={() => openPanel('ai')}
+        className="fixed right-4 top-24 z-30 hidden h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-cyan-500/80 to-violet-500/80 shadow-lg shadow-cyan-500/20 backdrop-blur-xl transition-all duration-300 hover:scale-110 md:flex"
+        title="AI assistant shell"
       >
         <Bot className="w-7 h-7 text-white" />
       </motion.button>
@@ -26,7 +28,7 @@ export function AISidebar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
-              onClick={() => setIsOpen(false)}
+              onClick={closePanel}
             />
             <motion.div
               initial={{ x: 400, opacity: 0 }}
@@ -42,11 +44,11 @@ export function AISidebar() {
                   </div>
                   <div>
                     <h2 className="text-white/90 font-medium">AI Assistant</h2>
-                    <p className="text-white/50 text-xs">Always here to help</p>
+                    <p className="text-white/50 text-xs">Integration disabled for now</p>
                   </div>
                 </div>
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={closePanel}
                   className="text-white/60 hover:text-white transition-colors duration-200"
                 >
                   <X className="w-6 h-6" />
@@ -56,24 +58,29 @@ export function AISidebar() {
               <div className="flex-1 p-6 overflow-y-auto space-y-4">
                 <div className="bg-white/10 rounded-2xl p-4">
                   <p className="text-white/80 text-sm">
-                    Hi! I'm your AI assistant. How can I help you stay productive today?
+                    The assistant panel is ready as a UI shell. AI integration is intentionally left out.
                   </p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/15 p-4">
+                  <div className="mb-2 flex items-center gap-2 text-white/80">
+                    <Sparkles className="h-4 w-4" />
+                    <span className="text-sm font-medium">Suggested future flows</span>
+                  </div>
+                  <ul className="space-y-2 text-sm text-white/55">
+                    <li>Summarize today's tasks</li>
+                    <li>Suggest a focus plan</li>
+                    <li>Turn calendar events into priorities</li>
+                  </ul>
                 </div>
               </div>
 
               <div className="p-6 border-t border-white/20">
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Ask me anything..."
-                    className="flex-1 bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder:text-white/40 text-sm focus:outline-none focus:bg-white/15 focus:border-white/30"
-                  />
-                  <button className="bg-gradient-to-br from-cyan-500 to-purple-500 w-12 h-12 rounded-2xl flex items-center justify-center hover:scale-105 transition-all duration-200">
-                    <Send className="w-5 h-5 text-white" />
-                  </button>
-                </div>
+                <button
+                  disabled
+                  className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white/45"
+                >
+                  AI chat is not connected
+                </button>
               </div>
             </motion.div>
           </>

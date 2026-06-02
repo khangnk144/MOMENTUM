@@ -1,107 +1,189 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Cloud, CloudRain, Sun } from 'lucide-react';
+import { Cloud, CloudRain, MapPin, Sun } from 'lucide-react';
+
+type Weather = {
+  temp: number;
+  condition: string;
+  city: string;
+};
+
+type OpenWeatherResponse = {
+  main?: {
+    temp?: number;
+  };
+  weather?: Array<{
+    main?: string;
+  }>;
+  name?: string;
+  cod?: number | string;
+};
+
+const DEFAULT_CITY = 'Hanoi';
+
+function isValidWeather(data: OpenWeatherResponse): data is OpenWeatherResponse & {
+  main: { temp: number };
+  weather: [{ main: string }];
+  name: string;
+} {
+  return (
+    typeof data.main?.temp === 'number' &&
+    typeof data.weather?.[0]?.main === 'string' &&
+    typeof data.name === 'string'
+  );
+}
 
 export function WeatherWidget() {
-  const [weather, setWeather] = useState<any>(null);
+  const [weather, setWeather] = useState<Weather | null>(null);
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const apiKey = process.env.PLASMO_PUBLIC_WEATHER_API_KEY;
 
   useEffect(() => {
-    const fetchWeather = async (lat: number, lon: number) => {
-      try {
-        const response = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`
-        );
-        const data = await response.json();
+    let cancelled = false;
+
+    const applyWeather = (data: OpenWeatherResponse) => {
+      if (!isValidWeather(data)) {
+        throw new Error('Weather response is incomplete.');
+      }
+
+      if (!cancelled) {
         setWeather({
           temp: Math.round(data.main.temp),
           condition: data.weather[0].main,
           city: data.name,
         });
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching weather:', error);
-        setLoading(false);
       }
     };
 
-    const fetchWeatherByCity = async (city: string) => {
-      try {
-        const response = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
-        );
-        const data = await response.json();
-        setWeather({
-          temp: Math.round(data.main.temp),
-          condition: data.weather[0].main,
-          city: data.name,
-        });
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching weather:', error);
-        setLoading(false);
+    const fetchJson = async (url: string): Promise<OpenWeatherResponse> => {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Weather request failed with ${response.status}.`);
       }
+      return (await response.json()) as OpenWeatherResponse;
     };
 
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          fetchWeather(position.coords.latitude, position.coords.longitude);
-        },
-        (error) => {
-          console.log('Geolocation error, falling back to city search:', error);
-          fetchWeatherByCity('Hanoi'); // Fallback city
-        }
+    const fetchByCity = async (city: string) => {
+      const data = await fetchJson(
+        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`
       );
-    } else {
-      fetchWeatherByCity('Hanoi');
-    }
+      applyWeather(data);
+    };
+
+    const fetchByCoords = async (lat: number, lon: number) => {
+      const data = await fetchJson(
+        `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`
+      );
+      applyWeather(data);
+    };
+
+    const loadWeather = async () => {
+      if (!apiKey) {
+        setErrorMessage('Add a weather API key to enable live weather.');
+        setLoading(false);
+        return;
+      }
+
+      try {
+        if (navigator.geolocation) {
+          await new Promise<void>((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(
+              (position) => {
+                fetchByCoords(position.coords.latitude, position.coords.longitude)
+                  .then(resolve)
+                  .catch(reject);
+              },
+              () => {
+                fetchByCity(DEFAULT_CITY).then(resolve).catch(reject);
+              },
+              { timeout: 5000, maximumAge: 30 * 60 * 1000 }
+            );
+          });
+        } else {
+          await fetchByCity(DEFAULT_CITY);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setErrorMessage(error instanceof Error ? error.message : 'Weather unavailable.');
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadWeather();
+    return () => {
+      cancelled = true;
+    };
   }, [apiKey]);
 
-  if (loading) {
-    return (
-      <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-[calc(100vw-2rem)] sm:w-80 h-32 flex items-center justify-center">
-        <span className="text-white/70">Loading weather...</span>
-      </div>
-    );
-  }
-
-  if (!weather) {
-    return (
-      <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 w-[calc(100vw-2rem)] sm:w-80 h-32 flex items-center justify-center">
-        <span className="text-white/70">Weather unavailable</span>
-      </div>
-    );
-  }
+  const condition = weather?.condition.toLowerCase() ?? '';
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 0.6, duration: 0.6 }}
-      className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 hover:bg-white/15 transition-all duration-300 w-[calc(100vw-2rem)] sm:w-80"
+      initial={{ opacity: 0, x: 20, y: -8 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ delay: 0.35, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="rounded-2xl p-4 transition-all duration-300"
+      style={{
+        background: 'rgba(255,255,255,0.08)',
+        backdropFilter: 'blur(24px)',
+        WebkitBackdropFilter: 'blur(24px)',
+        border: '1px solid rgba(255,255,255,0.12)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.1)',
+        minWidth: '180px',
+      }}
     >
-      <div className="flex items-start justify-between">
-        <div>
-          <div className="text-5xl font-light text-white mb-1">{weather.temp}°C</div>
-          <div className="text-white/70 text-sm mb-2">{weather.condition}</div>
-          <div className="text-white/50 text-xs">
-            {weather.city}
+      {loading ? (
+        <div className="flex h-16 items-center justify-center" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
+          Loading...
+        </div>
+      ) : weather ? (
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div
+              className="leading-none mb-0.5"
+              style={{
+                fontSize: '2rem',
+                fontWeight: 200,
+                color: 'white',
+                fontFamily: "'Outfit', sans-serif",
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {weather.temp}°
+            </div>
+            <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)', fontWeight: 400, marginBottom: '4px' }}>
+              {weather.condition}
+            </div>
+            <div className="flex items-center gap-1" style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.38)' }}>
+              <MapPin className="h-3 w-3" />
+              {weather.city}
+            </div>
+          </div>
+          <div
+            className="flex h-11 w-11 items-center justify-center rounded-xl"
+            style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.1)' }}
+          >
+            {condition.includes('rain') ? (
+              <CloudRain className="h-6 w-6" style={{ color: 'rgba(147,210,255,0.8)' }} />
+            ) : condition.includes('cloud') ? (
+              <Cloud className="h-6 w-6" style={{ color: 'rgba(200,220,255,0.7)' }} />
+            ) : (
+              <Sun className="h-6 w-6" style={{ color: 'rgba(255,220,100,0.85)' }} />
+            )}
           </div>
         </div>
-        <div className="w-12 h-12 flex items-center justify-center">
-          {weather.condition.toLowerCase().includes('cloud') ? (
-            <Cloud className="w-10 h-10 text-white/60" />
-          ) : weather.condition.toLowerCase().includes('rain') ? (
-            <CloudRain className="w-10 h-10 text-white/60" />
-          ) : (
-            <Sun className="w-10 h-10 text-white/60" />
-          )}
+      ) : (
+        <div className="flex h-16 flex-col justify-center gap-1" style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)' }}>
+          <span>Weather unavailable</span>
+          {errorMessage && <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.28)' }}>{errorMessage}</span>}
         </div>
-      </div>
+      )}
     </motion.div>
   );
 }
-

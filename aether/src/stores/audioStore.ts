@@ -40,11 +40,10 @@ export const useAudioStore = create<AudioState>()(
     }),
     {
       name: 'aether.audio',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<AudioState>(),
       partialize: (state) => {
-        // Don't persist isPlaying state
         const { isPlaying, ...rest } = state;
-        return rest as unknown as AudioState;
+        return rest as AudioState;
       },
     }
   )

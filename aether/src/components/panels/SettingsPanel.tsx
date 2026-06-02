@@ -1,24 +1,72 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Settings, X, User, Palette, Bell, Clock } from 'lucide-react';
+import { Calendar, CheckSquare, Clock, CloudSun, Music, Quote, Settings, Target, Timer, User, X } from 'lucide-react';
+import { useBackgroundStore } from '../../stores/backgroundStore';
+import { useCalendarStore } from '../../stores/calendarStore';
+import { useFocusStore } from '../../stores/focusStore';
+import { useHabitStore } from '../../stores/habitStore';
+import { useOnboardingStore } from '../../stores/onboardingStore';
 import { usePreferencesStore } from '../../stores/preferencesStore';
+import { useShortcutStore } from '../../stores/shortcutStore';
+import { useTaskStore } from '../../stores/taskStore';
+import { useUiStore } from '../../stores/uiStore';
+
+const widgetSettings = [
+  { id: 'weather', label: 'Weather', icon: CloudSun },
+  { id: 'quotes', label: 'Quotes', icon: Quote },
+  { id: 'tasks', label: 'Tasks', icon: CheckSquare },
+  { id: 'calendar', label: 'Calendar', icon: Calendar },
+  { id: 'music', label: 'Sounds', icon: Music },
+  { id: 'habits', label: 'Habits', icon: Target },
+  { id: 'pomodoro', label: 'Timer', icon: Timer },
+] as const;
 
 export function SettingsPanel() {
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = useUiStore((state) => state.activePanel === 'settings');
+  const openPanel = useUiStore((state) => state.openPanel);
+  const closePanel = useUiStore((state) => state.closePanel);
   const theme = usePreferencesStore((state) => state.theme);
   const setTheme = usePreferencesStore((state) => state.setTheme);
   const userName = usePreferencesStore((state) => state.userName);
   const setUserName = usePreferencesStore((state) => state.setUserName);
+  const widgetVisibility = usePreferencesStore((state) => state.widgetVisibility);
+  const toggleWidget = usePreferencesStore((state) => state.toggleWidget);
   const resetAll = usePreferencesStore((state) => state.resetAll);
+  const resetOnboarding = useOnboardingStore((state) => state.resetOnboarding);
+  const resetTimer = useFocusStore((state) => state.resetTimer);
+  const resetHabits = useHabitStore((state) => state.resetHabits);
+  const resetEvents = useCalendarStore((state) => state.resetEvents);
+  const resetShortcuts = useShortcutStore((state) => state.resetShortcuts);
+  const resetBackground = useBackgroundStore((state) => state.resetBackground);
+  const resetTasks = useTaskStore((state) => state.resetTasks);
 
   const [localUserName, setLocalUserName] = useState(userName);
 
+  useEffect(() => {
+    setLocalUserName(userName);
+  }, [userName]);
+
   const handleSaveName = () => {
-    setUserName(localUserName);
+    const nextName = localUserName.trim();
+    if (nextName) {
+      setUserName(nextName);
+    }
   };
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  const handleResetDashboard = () => {
+    resetAll();
+    resetOnboarding();
+    resetTimer();
+    resetHabits();
+    resetEvents();
+    resetShortcuts();
+    resetTasks();
+    resetBackground();
+    closePanel();
   };
 
   return (
@@ -27,8 +75,9 @@ export function SettingsPanel() {
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.3, duration: 0.5 }}
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-8 left-8 z-30 bg-white/10 backdrop-blur-xl border border-white/20 w-14 h-14 rounded-full flex items-center justify-center hover:bg-white/15 hover:scale-110 transition-all duration-300 shadow-lg"
+        onClick={() => openPanel('settings')}
+        className="fixed left-4 top-36 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 shadow-lg backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:bg-white/15 sm:bottom-8 sm:left-8 sm:top-auto sm:h-14 sm:w-14"
+        title="Settings"
       >
         <Settings className="w-6 h-6 text-white/90" />
       </motion.button>
@@ -41,7 +90,7 @@ export function SettingsPanel() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 bg-black/40 backdrop-blur-md z-40"
-              onClick={() => setIsOpen(false)}
+              onClick={closePanel}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -53,15 +102,14 @@ export function SettingsPanel() {
               <div className="flex items-center justify-between p-6 border-b border-white/20">
                 <h2 className="text-white/90 text-2xl font-light">Settings</h2>
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={closePanel}
                   className="text-white/60 hover:text-white transition-colors duration-200"
                 >
                   <X className="w-6 h-6" />
                 </button>
               </div>
 
-              <div className="p-6 space-y-6">
-                {/* Profile Section */}
+              <div className="max-h-[72vh] space-y-6 overflow-y-auto p-6 custom-scrollbar">
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-white/70 text-sm">
                     <User className="w-4 h-4" />
@@ -84,12 +132,7 @@ export function SettingsPanel() {
                   </div>
                 </div>
 
-                {/* Appearance Section */}
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-white/70 text-sm">
-                    <Palette className="w-4 h-4" />
-                    <span>Appearance</span>
-                  </div>
                   <div className="bg-white/10 rounded-2xl p-4 flex items-center justify-between">
                     <span className="text-white/90 text-sm">Dark Mode</span>
                     <button
@@ -107,17 +150,40 @@ export function SettingsPanel() {
                   </div>
                 </div>
 
-                {/* Reset Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-white/70 text-sm">
+                    <Settings className="w-4 h-4" />
+                    <span>Widgets</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {widgetSettings.map((item) => {
+                      const Icon = item.icon;
+                      const enabled = widgetVisibility[item.id];
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => toggleWidget(item.id)}
+                          className={`flex items-center gap-2 rounded-2xl border px-3 py-2 text-left text-sm transition ${
+                            enabled
+                              ? 'border-cyan-400/35 bg-cyan-400/15 text-white'
+                              : 'border-white/10 bg-white/5 text-white/55 hover:bg-white/10'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-white/70 text-sm">
                     <Clock className="w-4 h-4" />
                     <span>Data</span>
                   </div>
                   <button
-                    onClick={() => {
-                      resetAll();
-                      setIsOpen(false);
-                    }}
+                    onClick={handleResetDashboard}
                     className="w-full bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 rounded-2xl px-4 py-3 text-red-300 text-sm transition-all duration-200"
                   >
                     Reset Dashboard

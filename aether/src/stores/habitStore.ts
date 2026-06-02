@@ -38,7 +38,7 @@ export const useHabitStore = create<HabitState>()(
     }),
     {
       name: 'aether.habits',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<HabitState>(),
     }
   )
 );

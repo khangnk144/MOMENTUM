@@ -47,13 +47,22 @@ export function Greeting() {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.2, duration: 0.8 }}
-      className="text-center mb-8 flex justify-center items-center"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.25, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="text-center mt-3 mb-5 flex justify-center items-center"
     >
-      <h1 className="text-3xl sm:text-4xl md:text-5xl font-light text-white/90 px-4 flex items-center justify-center gap-2 flex-wrap">
-        <span>{getGreeting()},</span>
+      <h1
+        className="flex items-center justify-center gap-2 flex-wrap px-4"
+        style={{
+          fontFamily: "'Outfit', 'Inter', sans-serif",
+          fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
+          fontWeight: 300,
+          color: 'rgba(255,255,255,0.88)',
+          letterSpacing: '-0.01em',
+        }}
+      >
+        <span style={{ color: 'rgba(255,255,255,0.65)', fontWeight: 200 }}>{getGreeting()},</span>
         {isEditing ? (
           <input
             ref={inputRef}
@@ -62,13 +71,24 @@ export function Greeting() {
             onChange={(e) => setLocalName(e.target.value)}
             onBlur={handleSave}
             onKeyDown={handleKeyDown}
-            className="bg-white/10 border-b-2 border-white/40 px-2 py-1 outline-none min-w-[100px] w-[200px] text-center rounded-lg"
+            className="outline-none text-center rounded-xl px-3 py-1"
+            style={{
+              background: 'rgba(255,255,255,0.08)',
+              border: '1px solid rgba(255,255,255,0.25)',
+              minWidth: '120px',
+              width: '200px',
+              color: 'white',
+              fontFamily: 'inherit',
+              fontSize: 'inherit',
+              fontWeight: 400,
+            }}
           />
         ) : (
-          <span 
+          <span
             onDoubleClick={() => setIsEditing(true)}
             onClick={() => setIsEditing(true)}
-            className="cursor-pointer hover:bg-white/10 px-2 py-1 rounded-lg transition-colors border-b-2 border-transparent hover:border-white/20"
+            className="cursor-pointer transition-all duration-200 rounded-xl px-2 py-0.5"
+            style={{ fontWeight: 400 }}
             title="Click to edit name"
           >
             {userName}

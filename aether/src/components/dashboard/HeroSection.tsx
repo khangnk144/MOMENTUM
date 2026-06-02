@@ -1,12 +1,15 @@
 import { Greeting } from './Greeting';
 import { Clock } from './Clock';
 import { FocusInput } from './FocusInput';
+import { QuoteWidget } from '../widgets/QuoteWidget';
 import { useFocusStore } from '../../stores/focusStore';
+import { usePreferencesStore } from '../../stores/preferencesStore';
 import { Play, Pause, RotateCcw } from 'lucide-react';
 import { useEffect } from 'react';
 
 export function HeroSection() {
   const isRunning = useFocusStore((state) => state.isRunning);
+  const widgetVisibility = usePreferencesStore((state) => state.widgetVisibility);
   const remainingTime = useFocusStore((state) => state.remainingTime);
   const activeTask = useFocusStore((state) => state.activeTask);
   const mode = useFocusStore((state) => state.mode);
@@ -78,10 +81,15 @@ export function HeroSection() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center text-center px-4">
+    <div className="flex flex-col items-center justify-center text-center px-4 gap-0">
       <Clock />
       <Greeting />
       <FocusInput />
+      {widgetVisibility.quotes && (
+        <div className="mt-5">
+          <QuoteWidget />
+        </div>
+      )}
     </div>
   );
 }

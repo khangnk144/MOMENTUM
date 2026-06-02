@@ -28,7 +28,7 @@ export const useOnboardingStore = create<OnboardingStore>()(
     }),
     {
       name: 'aether.onboarding',
-      storage: createChromeStorage(),
+      storage: createChromeStorage<OnboardingStore>(),
     }
   )
 );
